@@ -1,0 +1,10 @@
+﻿criterion,name,name_ar,n_expected,n_complete,n_missing_A,n_missing_B,n_either_missing,n_agree,n_disagree,agreement_percent,expected_agreement_percent,kappa,kappa_sklearn,crosscheck,kappa_status
+q1,Documentation removal,حذف توثيق,120,120,0,0,0,120,0,100.0,82.0,1.0,1.0,match,defined
+q2,New guard clause,حارس خروج مبكر جديد,120,120,0,0,0,120,0,100.0,87.55555555555556,1.0,1.0,match,defined
+q3,Comprehension or higher-level call,استيعاب أو دالة جاهزة,120,120,0,0,0,120,0,100.0,68.0,1.0,1.0,match,defined
+q4,Helper extraction,استخراج دالة مساعدة,120,120,0,0,0,120,0,100.0,57.34722222222222,1.0,1.0,match,defined
+q5,Renaming,إعادة تسمية,120,120,0,0,0,120,0,100.0,76.88888888888889,1.0,1.0,match,defined
+q6,Layout only,تنسيق فقط,120,120,0,0,0,120,0,100.0,89.01388888888889,1.0,1.0,match,defined
+q7,Suspected semantic change,اشتباه بتغير السلوك,120,120,0,0,0,120,0,100.0,64.22222222222223,1.0,1.0,match,defined
+q8,Value of removed documentation,قيمة التوثيق المحذوف,120,120,0,0,0,120,0,100.0,81.55555555555556,1.0,1.0,match,defined
+q9,Consistency of remaining documentation,اتساق التوثيق المتبقي,120,120,0,0,0,120,0,100.0,98.34722222222223,1.0,1.0,match,defined

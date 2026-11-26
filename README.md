@@ -1,10 +1,57 @@
-# Structural Complexity and Documentation Loss in Code Transformations by a Large Language Model
+# GPT-4o code transformations: corrected research package
 
-Research package archived on Zenodo, version 0.1.1, published 10 October 2026.
+Version **0.2.0**, updated 26 November 2026. The primary analysis now uses
+**908 complete-source pairs**, and the historical instruction comparison uses
+**99 complete-source pairs**. The package includes the observed M3/M6 follow-up
+and the received M7 verification. The unpublished manuscript is excluded.
 
-GitHub: https://github.com/zaher1976/LLM-Code-Transformations
+## Download and reproduce
 
-Archived release DOI: https://doi.org/10.5281/zenodo.23287972
+- [Complete research package, 0.2.0](release_packages/0.2.0/MJCSC_Research_Package_0.2.0.zip)
+- [Archive SHA-256](release_packages/0.2.0/SHA256SUMS.txt)
+- [Verification report and readable tables](reports/revision_0.2.0/README.md)
+- [Release changes](release_packages/0.2.0/CHANGELOG.md)
+
+Extract the ZIP, then follow its `VERIFYING.md`. It contains source inputs,
+generated code, frozen prompts and request indexes, observed responses,
+measurement scripts, targeted execution cases, deidentified annotation labels,
+figures, licences and an offline manifest checker. No API key or new model
+generation is required to replay the reported results.
+
+## Results covered by this update
+
+| Analysis | Included observations |
+|---|---|
+| Corrected historical archive | 908 complete-source pairs; 592 originally documented; 169 complete losses |
+| Historical instruction comparison | 99 complete-source pairs |
+| M3/M6 observed batch | 2,072 requests; 2,061 usable, eight without an eligible function, three API failures |
+| M3 complete comparisons | 582 functions; complete losses: 165 code-only, 94 neutral, 29 preservation |
+| M6 complete repeated draws | 119 functions with three usable draws |
+| Targeted execution | 76 purposive cases over ten selected pairs |
+| M7 edit labels | 120 pairs, nine criteria, 1,080 complete matching judgments |
+
+The M7 numerical check gives a defined unweighted Cohen kappa of 1.000 for each
+criterion. This does not prove annotation independence, label validity or code
+equivalence. Known source-audit concerns remain attached to the original labels.
+The targeted execution cases do not estimate an overall correctness rate.
+
+## Historical files and supersession
+
+The existing root `data/`, `scripts/`, `notebooks/`, `figures/` and earlier
+`reports/` preserve the 910-pair/100-input reproduction. They are **historical**;
+use the 908-pair and 99-pair results inside the 0.2.0 ZIP for the corrected
+primary analysis. No recovered full source was silently substituted beneath an
+old generated output. Candidate upstream contents were matched, while the HEAD
+commits of the original clones remain unknown.
+
+## Zenodo
+
+The [concept DOI](https://doi.org/10.5281/zenodo.23287971) represents all published
+versions. The existing published record is
+[0.1.2](https://doi.org/10.5281/zenodo.23288106); its older files do not contain
+this update. Publication of the matching 0.2.0 ZIP on Zenodo is pending an
+authenticated deposit update. The concept DOI is not evidence that 0.2.0 has
+already been published there.
 
 ## Authors and affiliations
 
@@ -14,54 +61,12 @@ Archived release DOI: https://doi.org/10.5281/zenodo.23287972
 
 **Corresponding author:** Zaher Fadhil Raham, pt21162@uniten.edu.my (alternative: zahir.raham@gmail.com).
 
-The DOI identifies the previously archived 0.1.1 research package. This repository distributes data and analysis code only. The unpublished manuscript is not included. The manuscript was removed from both Zenodo archives as a correction to unintended inclusion. GitHub releases and tags 0.1.0, 0.1.1 and 0.1.2 were deleted. The main branch history excludes the manuscript; old unreferenced Git objects may require removal by GitHub Support.
+## Rights and citation
 
-## Recorded experiment
+The existing Zenodo deposit lists CC BY 4.0. Third-party source and derivative
+snippets retain their upstream licence terms, and bundled dependencies retain
+their own licences. The package's `THIRD_PARTY_NOTICES.md` identifies the
+included notices. The deposit licence does not replace them.
 
-Four Python projects supplied 5,331 candidate rows. Seed-42 sampling selected 986 rows; 984 recorded transformations were available, and the final paired pipeline retained 910 pairs after 74 original-extraction failures. The recorded serving model is `gpt-4o-2024-08-06`; temperature 0.2 and top-p 0.1. The initial request used the model alias; the retry and ablation workflow used the snapshot explicitly. AST parsing is syntax validation, not functional-equivalence testing.
-
-Independent remeasurement reproduced the 910 function identifiers, 74 exclusions and all saved numeric main-pipeline fields within absolute tolerance 1e-9. The ablation CSV was independently remeasured from its 100 archived transformations. See `reports/verification.json` and `reports/VERIFICATION.md` for exact checks and remaining limitations.
-
-## Layout
-
-- `data/`: seven authoritative input/result CSVs, unchanged from the uploaded archive.
-- `scripts/`: portable remeasurement and verification scripts. They do not call an LLM, clone repositories or execute function bodies from the CSVs.
-- `notebooks/`: clean Colab entry point for remeasurement from this package.
-- `figures/`: figures supplied with the original final pipeline; their bytes are unchanged.
-- `reports/`: verification results, environment and scope notes.
-- `LICENSES/`: current upstream project notices and provenance notes.
-
-## Reproduce
-
-Use Python 3.11 or later. The verified runtime is recorded in `reports/environment.json`; pins describe this verification, not the undocumented original generation environment.
-
-```bash
-python -m pip install -r requirements.txt
-python scripts/recompute_pipeline.py
-python scripts/recompute_ablation.py
-python scripts/verify_archive.py
-```
-
-Generated files go to `outputs/`, leaving `data/` unchanged. To use another location, supply `--data-dir` and `--output-dir`. Verification exits with a nonzero status if its assertions fail.
-
-## Measurement limits
-
-CC uses Radon's total complexity; NLOC uses `raw.analyze().sloc`. Comment percentage includes multiline strings and may exceed 100 because its denominator is source lines. MI0 sets the MI comment input to zero on the same code; documentation can still affect logical-line counts. The cognitive metric is a custom AST score adapted from Campbell and has not been validated as equivalent to SonarSource. Its code is preserved for reproducibility; it is not silently corrected to a different metric.
-
-Exactly two final functions have identical source text in different files. Sampling reproduces the full source-row multiset; it does not reconstruct full repository paths or commit identities, which were not recorded. The 119 zero-volume pairs require special care in MI term diagnostics; the sum of the formal terms is not an exact decomposition of reported MI. See the verification report.
-
-## Historical files
-
-Earlier files bearing 823 or 892 in their names, `verified_paired_metrics.csv`, `Figure_Delta_CC_Histogram.png` and the earlier failed-transformation log are retained in the original user archive but excluded here. They are not inputs to the 910-pair analysis. The original full notebook contains exploratory cells, including an early simulated demonstration; those cells are not part of this clean reproduction entry point.
-
-## Publication and permissions
-
-The Zenodo record lists CC BY 4.0. Source snippets retain their upstream ownership and licence terms. Current upstream licence notices are supplied as reference notices; they do not recover the licence headers and source commits omitted during extraction. The deposit licence does not replace applicable third-party licence terms. The omitted original source paths and commit identifiers remain a provenance limitation.
-
-The associated paper is an unpublished manuscript and is not distributed in the current repository or the corrected Zenodo archives.
-
-## Citation
-
-Salah, S., Hayder, S., & Raham, Z. F. (2026). *Structural Complexity and Documentation Loss in Code Transformations by a Large Language Model* (Version 0.1.1) [Research package]. Zenodo. https://doi.org/10.5281/zenodo.23287972
-
-See `CITATION.cff` for machine-readable author and citation metadata.
+See `CITATION.cff` for author metadata. Its DOI is the all-versions concept DOI;
+a version-specific DOI will be recorded after the matching Zenodo update.

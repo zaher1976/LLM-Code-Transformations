@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite this research package; Zenodo assigns a DOI to each published release."
+message: "The DOI is the concept DOI for all published versions; see README for the status of version 0.2.0."
 url: "https://github.com/zaher1976/LLM-Code-Transformations"
 repository-code: "https://github.com/zaher1976/LLM-Code-Transformations"
 title: "Structural Complexity and Documentation Loss in Code Transformations by a Large Language Model"
 type: dataset
-version: 0.1.1
-doi: "10.5281/zenodo.23287972"
-date-released: 2026-10-10
-abstract: "Archived source functions, recorded GPT-4o transformations, paired static metrics and scripts for remeasurement of 910 analysed pairs and a 100-function prompt ablation. Behavioural equivalence was not tested."
+version: 0.2.0
+doi: "10.5281/zenodo.23287971"
+date-released: 2026-11-26
+abstract: "Corrected measurements for 908 complete-source pairs and 99 historical instruction pairs, observed M3/M6 requests and responses, 76 targeted execution cases, and deidentified M7 edit labels with offline verification. No overall correctness rate is estimated."
 authors:
   - family-names: "Salah"
     given-names: "Sura"
